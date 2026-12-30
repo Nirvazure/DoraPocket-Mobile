@@ -1,25 +1,51 @@
 {
   "expo": {
-    "name": "DoraPocket-App",
-    "slug": "DoraPocket-App",
-    "version": "1.0.0",
+    "name": "DoraPocket",
+    "slug": "dorapocket-app",
+    "version": "0.4.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/pocket.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "cn.nirvazure.dorapocket",
+      "versionCode": 4
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/pocket.png"
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keepclassmembers class expo.modules.gl.GLView { public <init>(android.content.Context, expo.modules.kotlin.AppContext); }\n-keepclassmembers class expo.modules.gl.GLContext { public void flush(); }"
+          }
+        }
+      ],
+      "expo-image",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "按住说话时使用麦克风，将语音转换为道具需求。",
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "按住说话时使用麦克风，将语音转换为道具需求。",
+          "speechRecognitionPermission": "将你说出的需求转为文字，用于查找道具。"
+        }
+      ],
+      "expo-secure-store",
+      "expo-web-browser"
+    ],
+    "scheme": "cn.nirvazure.dorapocket"
   }
 }

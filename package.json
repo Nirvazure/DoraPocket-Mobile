@@ -3,20 +3,52 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-query": "^5.109.0",
+    "@types/three": "^0.179.0",
     "expo": "~58.1.5",
+    "expo-asset": "~58.0.21",
+    "expo-audio": "~58.0.12",
+    "expo-auth-session": "~58.0.21",
+    "expo-build-properties": "~58.0.12",
+    "expo-crypto": "~58.0.9",
+    "expo-file-system": "~58.0.18",
+    "expo-gl": "~58.0.4",
+    "expo-image": "~58.0.19",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-linking": "~58.0.18",
+    "expo-secure-store": "~58.0.4",
+    "expo-speech": "~58.0.4",
+    "expo-speech-recognition": "^58.2.0",
     "expo-status-bar": "~58.0.6",
+    "expo-web-browser": "~58.1.0",
+    "lucide-react-native": "^1.96.0",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-dom": "^19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4",
+    "three": "^0.179.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "~19.3.0",
+    "fflate": "^0.8.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web --localhost --port 8097",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "npm run typecheck && npm test",
+    "apk": "pwsh -NoProfile -File scripts/android.ps1"
   },
   "private": true
 }

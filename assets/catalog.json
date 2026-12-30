@@ -1,0 +1,1470 @@
+[
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "url": "https://www.perplexity.ai",
+    "status": "active",
+    "description": "偏实时检索和溯源的 AI 搜索工具，适合先找资料再行动。",
+    "tags": [
+      "search",
+      "research",
+      "citations",
+      "ai"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/perplexity.ico",
+    "category": "search",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi",
+    "url": "https://kimi.moonshot.cn",
+    "status": "active",
+    "description": "长上下文与中文体验较强，适合读长文、整合资料和写总结。",
+    "tags": [
+      "long-context",
+      "china",
+      "summary",
+      "ai"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/kimi.png",
+    "category": "ai_assistant",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "url": "https://gemini.google.com",
+    "status": "active",
+    "description": "偏通用问答与多模态，适合日常辅助与网页联动。",
+    "tags": [
+      "ai",
+      "multimodal",
+      "general"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/gemini.png",
+    "category": "ai_assistant",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "meshy",
+    "name": "Meshy",
+    "url": "https://www.meshy.ai",
+    "status": "active",
+    "description": "AI 3D 生成工具，适合快速做概念模型与贴图。",
+    "tags": [
+      "3d",
+      "ai",
+      "model"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/meshy.ico",
+    "category": "design",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "carbon",
+    "name": "Carbon",
+    "url": "https://carbon.now.sh",
+    "status": "active",
+    "description": "代码截图美化工具，适合分享代码片段。",
+    "tags": [
+      "code",
+      "screenshot",
+      "share"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/carbon.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "flaticon",
+    "name": "Flaticon",
+    "url": "https://www.flaticon.com",
+    "status": "active",
+    "description": "图标与素材站，适合快速找界面图标。",
+    "tags": [
+      "icons",
+      "assets",
+      "design"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/flaticon.png",
+    "category": "design",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "profile_readme_generator",
+    "name": "GitHub Profile README Generator",
+    "url": "https://rahuldkjain.github.io/gh-profile-readme-generator/",
+    "status": "active",
+    "description": "快速生成 GitHub 个人主页 README。",
+    "tags": [
+      "github",
+      "readme",
+      "profile"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/profile_readme_generator.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_asoftmurmur_com",
+    "name": "A Soft Murmur",
+    "url": "https://asoftmurmur.com/",
+    "status": "active",
+    "description": "A Soft Murmur，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/asoftmurmur_com.png",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_aicomicfactory_com",
+    "name": "AI Comic Factory",
+    "url": "https://aicomicfactory.com/zh/playground",
+    "status": "active",
+    "description": "AI 漫画生成工具，适合做轻叙事内容和画面试验。",
+    "tags": [
+      "漫画生成",
+      "叙事创作",
+      "图像生成"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/aicomicfactory_com.ico",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_ai_elements_vue_com",
+    "name": "AI Elements Vue",
+    "url": "https://www.ai-elements-vue.com/",
+    "status": "active",
+    "description": "面向 AI 产品的 Vue 组件集合，适合对话与助手类界面搭建。",
+    "tags": [
+      "AI 组件",
+      "Vue",
+      "产品界面"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_ai_elements_vue_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_ambient_mixer_com",
+    "name": "Ambient Mixer",
+    "url": "https://www.ambient-mixer.com/",
+    "status": "active",
+    "description": "Ambient Mixer，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_ambient_mixer_com.ico",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_aminer_cn",
+    "name": "AMiner",
+    "url": "https://www.aminer.cn/",
+    "status": "active",
+    "description": "AMiner，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_aminer_cn.ico",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_dev_animaapp_com",
+    "name": "Anima",
+    "url": "https://dev.animaapp.com/",
+    "status": "active",
+    "description": "Anima，适合开发实现、工程提效和组件选型。",
+    "tags": [
+      "开发工具",
+      "工程效率",
+      "前端能力",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/dev_animaapp_com.svg",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_animate_style",
+    "name": "Animate.css",
+    "url": "https://animate.style/",
+    "status": "active",
+    "description": "现成 CSS 动画库，适合快速给界面补基础动效。",
+    "tags": [
+      "CSS 动画",
+      "界面动效",
+      "前端样式"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/animate_style.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_antd_design_x_vue_netlify_app",
+    "name": "Ant Design X Vue",
+    "url": "https://antd-design-x-vue.netlify.app/",
+    "status": "active",
+    "description": "Ant Design X 的 Vue 方向实践，适合 AI 产品界面参考。",
+    "tags": [
+      "AI 界面",
+      "Vue 组件",
+      "对话 UI"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/antd_design_x_vue_netlify_app.svg",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_askgo_ai",
+    "name": "AskGo",
+    "url": "https://askgo.ai/home",
+    "status": "active",
+    "description": "AI 搜索与问答工具，适合快速查资料并继续追问。",
+    "tags": [
+      "AI 搜索",
+      "问答研究",
+      "信息检索"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/askgo_ai.ico",
+    "category": "search",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_autohanding_com",
+    "name": "凹凸工坊手写转换",
+    "url": "https://www.autohanding.com/",
+    "status": "active",
+    "description": "凹凸工坊手写转换，适合写作、翻译、总结和文本处理。",
+    "tags": [
+      "写作翻译",
+      "文本处理",
+      "表达辅助",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_autohanding_com.ico",
+    "category": "writing",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_babylonjs_com",
+    "name": "Babylon.js",
+    "url": "https://www.babylonjs.com/featureDemos/",
+    "status": "active",
+    "description": "Web 3D 引擎与演示集合，适合探索浏览器端 3D 交互能力。",
+    "tags": [
+      "Web 3D",
+      "引擎",
+      "交互演示"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_babylonjs_com.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_bananaprompts_fun",
+    "name": "Banana Prompts",
+    "url": "https://bananaprompts.fun/",
+    "status": "active",
+    "description": "提示词库，适合找创作灵感与参考已有 Prompt 模式。",
+    "tags": [
+      "提示词库",
+      "创作启发",
+      "Prompt 参考"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/bananaprompts_fun.png",
+    "category": "writing",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_bestpartygames_net",
+    "name": "Best Party Games",
+    "url": "https://www.bestpartygames.net/zh/TheList",
+    "status": "active",
+    "description": "Best Party Games，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_bestpartygames_net.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_carbon_now_sh",
+    "name": "Carbon",
+    "url": "https://carbon.now.sh/",
+    "status": "active",
+    "description": "代码截图美化工具，适合分享代码片段与制作演示素材。",
+    "tags": [
+      "代码截图",
+      "分享素材",
+      "开发展示"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/carbon_now_sh.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_pro_chakra_ui_com",
+    "name": "Chakra UI Pro",
+    "url": "https://pro.chakra-ui.com/blocks/product-grid",
+    "status": "active",
+    "description": "Chakra UI Pro 页面区块库，适合找后台、列表与营销页结构参考。",
+    "tags": [
+      "页面区块",
+      "后台模板",
+      "UI 参考"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/pro_chakra_ui_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_cobalt_tools",
+    "name": "cobalt",
+    "url": "https://cobalt.tools/",
+    "status": "active",
+    "description": "cobalt，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/cobalt_tools.png",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_codebuddy_cn",
+    "name": "CodeBuddy",
+    "url": "https://www.codebuddy.cn/work/?fromSource=gwzcw.10832501.10832501.10832501&utm_medium=cpc&utm_id=gwzcw.10832501.10832501.10832501&msclkid=f27df1b82f9c1b224bfa9874851c4f31",
+    "status": "active",
+    "description": "AI Agent 办公工具，适合观察国产工作流与智能办公产品。",
+    "tags": [
+      "AI 办公",
+      "Agent 工作流",
+      "国产工具"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_codebuddy_cn.svg",
+    "category": "ai_assistant",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_convertio_com",
+    "name": "Convertio",
+    "url": "https://convertio.com/",
+    "status": "active",
+    "description": "文件格式转换工具，适合轻办公和素材格式整理。",
+    "tags": [
+      "格式转换",
+      "办公效率",
+      "文件处理"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/convertio_com.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_d3js_org",
+    "name": "D3.js",
+    "url": "https://d3js.org/",
+    "status": "active",
+    "description": "高自由度数据可视化库，适合做定制图表与复杂可视化表达。",
+    "tags": [
+      "数据可视化",
+      "图表定制",
+      "JavaScript"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/d3js_org.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_dyad_sh",
+    "name": "Dyad",
+    "url": "https://www.dyad.sh/",
+    "status": "active",
+    "description": "本地开源 AI 应用构建器，适合快速验证 AI 产品原型。",
+    "tags": [
+      "本地 AI 开发",
+      "开源构建",
+      "应用生成"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_dyad_sh.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_stitch_withgoogle_com",
+    "name": "Google Stitch",
+    "url": "https://stitch.withgoogle.com/",
+    "status": "active",
+    "description": "Google 的 AI 原型生成产品，适合观察界面生成方向。",
+    "tags": [
+      "AI 生成界面",
+      "原型设计",
+      "实验产品"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_stitch_withgoogle_com.jpg",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_hera_video",
+    "name": "Hera",
+    "url": "https://hera.video/",
+    "status": "active",
+    "description": "AI 动效设计工具，适合生成 motion 片段与动态视觉素材。",
+    "tags": [
+      "动效生成",
+      "Motion Design",
+      "视频创作"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/hera_video.ico",
+    "category": "media",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_highlightjs_org",
+    "name": "highlight.js",
+    "url": "https://highlightjs.org/",
+    "status": "active",
+    "description": "代码高亮库，适合文档站、教程页和代码展示场景。",
+    "tags": [
+      "代码高亮",
+      "文档展示",
+      "前端集成"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/highlightjs_org.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_huggingface_co",
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/keremberke/yolov8m-painting-classification",
+    "status": "active",
+    "description": "模型与 AI 应用社区，适合查模型、Demo 与生态资料。",
+    "tags": [
+      "模型社区",
+      "AI 资料",
+      "开源生态"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_huggingface_co.ico",
+    "category": "learning",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_hyper3d_ai",
+    "name": "Hyper3D",
+    "url": "https://hyper3d.ai/?lang=zh",
+    "status": "active",
+    "description": "AI 3D 生成产品，适合图像转模型与 3D 素材探索。",
+    "tags": [
+      "AI 3D",
+      "图像转模型",
+      "内容创作"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/hyper3d_ai.ico",
+    "category": "media",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_tools_iplocation_net",
+    "name": "Image Tools",
+    "url": "https://tools.iplocation.net/image-tools",
+    "status": "active",
+    "description": "Image Tools，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/tools_iplocation_net.ico",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_it_tools_tech",
+    "name": "IT Tools",
+    "url": "https://it-tools.tech/",
+    "status": "active",
+    "description": "IT Tools，适合开发实现、工程提效和组件选型。",
+    "tags": [
+      "开发工具",
+      "工程效率",
+      "前端能力",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/it_tools_tech.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_jimeng_jianying_com",
+    "name": "即梦 AI",
+    "url": "https://jimeng.jianying.com/ai-tool/home",
+    "status": "active",
+    "description": "即梦 AI 创作平台，适合图像、视频等创意内容生成。",
+    "tags": [
+      "AI 视频图像",
+      "创意生成",
+      "内容创作"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/jimeng_jianying_com.ico",
+    "category": "media",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_app_klingai_com",
+    "name": "可灵 AI",
+    "url": "https://app.klingai.com/cn/",
+    "status": "active",
+    "description": "可灵 AI 视频创作平台，适合生成与试验动态内容。",
+    "tags": [
+      "AI 视频",
+      "创意生成",
+      "内容制作"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/app_klingai_com.ico",
+    "category": "media",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_langgraph_com_cn",
+    "name": "LangGraph 中文站",
+    "url": "https://langgraph.com.cn/index.html",
+    "status": "active",
+    "description": "LangGraph 中文资料站，适合了解 Agent 状态机与编排思路。",
+    "tags": [
+      "Agent 编排",
+      "LangGraph",
+      "中文资料"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_langgraph_com_cn.png",
+    "category": "learning",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_lucide_dev",
+    "name": "Lucide",
+    "url": "https://lucide.dev/",
+    "status": "active",
+    "description": "开源图标库，适合快速补齐界面图标与统一视觉语言。",
+    "tags": [
+      "图标库",
+      "SVG",
+      "设计系统"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/lucide_dev.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_masonry_desandro_com",
+    "name": "Masonry",
+    "url": "https://masonry.desandro.com/",
+    "status": "active",
+    "description": "瀑布流布局方案，适合图片流和卡片式编排场景。",
+    "tags": [
+      "瀑布流布局",
+      "前端布局",
+      "视觉编排"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/masonry_desandro_com.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_usememos_com",
+    "name": "Memos",
+    "url": "https://usememos.com/",
+    "status": "active",
+    "description": "轻量个人知识记录工具，适合快速沉淀笔记与灵感片段。",
+    "tags": [
+      "轻量笔记",
+      "个人记录",
+      "知识沉淀"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_usememos_com.ico",
+    "category": "productivity",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_www_meshy_ai",
+    "name": "Meshy",
+    "url": "https://www.meshy.ai/zh",
+    "status": "active",
+    "description": "AI 3D 模型生成工具，适合快速做概念模型与素材试验。",
+    "tags": [
+      "AI 3D",
+      "模型生成",
+      "素材制作"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_meshy_ai.ico",
+    "category": "media",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_metaso_cn",
+    "name": "秘塔 AI 搜索",
+    "url": "https://metaso.cn/",
+    "status": "active",
+    "description": "中文 AI 搜索工具，适合快速找信息、做判断和补上下文。",
+    "tags": [
+      "AI 搜索",
+      "中文检索",
+      "研究判断"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/metaso_cn.png",
+    "category": "search",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_n8n_io",
+    "name": "n8n",
+    "url": "https://n8n.io/",
+    "status": "active",
+    "description": "自动化工作流平台，适合把多工具串起来形成可复用流程。",
+    "tags": [
+      "自动化",
+      "工作流",
+      "Agent 编排"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_n8n_io.ico",
+    "category": "productivity",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_nuwa_world",
+    "name": "Nuwa",
+    "url": "https://nuwa.world/",
+    "status": "active",
+    "description": "Nuwa，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/nuwa_world.ico",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_tools_pdf24_org",
+    "name": "PDF24 Tools",
+    "url": "https://tools.pdf24.org/zh/",
+    "status": "active",
+    "description": "PDF 工具箱，适合合并、拆分、压缩与格式转换。",
+    "tags": [
+      "PDF 处理",
+      "办公工具",
+      "格式转换"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/tools_pdf24_org.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_pencil_dev",
+    "name": "Pencil",
+    "url": "https://www.pencil.dev/",
+    "status": "active",
+    "description": "设计转代码工具，适合从视觉方案走向可落地界面。",
+    "tags": [
+      "设计转代码",
+      "原型落地",
+      "AI 工具"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_pencil_dev.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_primevue_org",
+    "name": "PrimeVue",
+    "url": "https://primevue.org/",
+    "status": "active",
+    "description": "Vue 企业级组件库，适合复杂表单、表格和后台系统。",
+    "tags": [
+      "Vue UI",
+      "企业组件",
+      "前端开发"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/primevue_org.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_profile_readme_generator_com",
+    "name": "Profile Readme Generator",
+    "url": "https://profile-readme-generator.com/",
+    "status": "active",
+    "description": "Profile Readme Generator，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/profile_readme_generator_com.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_pyspur_com",
+    "name": "PySpur",
+    "url": "https://www.pyspur.com/",
+    "status": "active",
+    "description": "PySpur，适合开发实现、工程提效和组件选型。",
+    "tags": [
+      "开发工具",
+      "工程效率",
+      "前端能力",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_pyspur_com.ico",
+    "category": "developer",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_read_useai_online",
+    "name": "Reader AI",
+    "url": "https://read.useai.online/",
+    "status": "active",
+    "description": "Reader AI，适合写作、翻译、总结和文本处理。",
+    "tags": [
+      "写作翻译",
+      "文本处理",
+      "表达辅助",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/read_useai_online.svg",
+    "category": "writing",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_readwise_io",
+    "name": "Readwise Reader",
+    "url": "https://readwise.io/read",
+    "status": "active",
+    "description": "Readwise Reader，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/readwise_io.png",
+    "category": "productivity",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_regex101_com",
+    "name": "Regex101",
+    "url": "https://regex101.com/",
+    "status": "active",
+    "description": "正则调试工具，适合测试表达式、解释规则和快速验证。",
+    "tags": [
+      "正则调试",
+      "开发验证",
+      "表达式测试"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/regex101_com.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_remove_bg",
+    "name": "remove.bg",
+    "url": "https://www.remove.bg/zh",
+    "status": "active",
+    "description": "remove.bg，适合设计生产、素材获取和界面表达。",
+    "tags": [
+      "设计素材",
+      "界面构建",
+      "视觉表达",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_remove_bg.png",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_remove_photos",
+    "name": "RemovePhotos",
+    "url": "https://remove.photos/zh-cn/",
+    "status": "active",
+    "description": "RemovePhotos，适合设计生产、素材获取和界面表达。",
+    "tags": [
+      "设计素材",
+      "界面构建",
+      "视觉表达",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/remove_photos.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_retejs_org",
+    "name": "Rete.js",
+    "url": "https://retejs.org/",
+    "status": "active",
+    "description": "可视化节点编辑框架，适合做工作流编排、流程搭建和可视化逻辑编辑。",
+    "tags": [
+      "可视化编排",
+      "节点编辑器",
+      "工作流"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/retejs_org.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_revizepic_pixzens_com",
+    "name": "RevizePic",
+    "url": "https://revizepic.pixzens.com/",
+    "status": "active",
+    "description": "RevizePic，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/revizepic_pixzens_com.ico",
+    "category": "media",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_rows_com",
+    "name": "Rows",
+    "url": "https://rows.com/",
+    "status": "active",
+    "description": "AI 表格与数据分析平台，适合轻分析、表格自动化和协作处理。",
+    "tags": [
+      "AI 表格",
+      "数据分析",
+      "协作效率"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/rows_com.ico",
+    "category": "productivity",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_sealos_io",
+    "name": "Sealos",
+    "url": "https://sealos.io/",
+    "status": "active",
+    "description": "Sealos，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/sealos_io.png",
+    "category": "productivity",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_smithery_ai",
+    "name": "Smithery",
+    "url": "https://smithery.ai/servers?q=automate+and+control+web+browsers",
+    "status": "active",
+    "description": "MCP 服务市场，适合探索可接入的外部能力与 Agent 扩展。",
+    "tags": [
+      "MCP 市场",
+      "Agent 扩展",
+      "工具发现"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/smithery_ai.ico",
+    "category": "developer",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_sniffnet_net",
+    "name": "Sniffnet",
+    "url": "https://sniffnet.net/",
+    "status": "active",
+    "description": "Sniffnet，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_sniffnet_net.ico",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_sap_doc_nasdaddy_com",
+    "name": "Social Auto Upload",
+    "url": "https://sap-doc.nasdaddy.com/",
+    "status": "active",
+    "description": "Social Auto Upload，适合作为学习资料、文档说明或背景知识补给。",
+    "tags": [
+      "学习资料",
+      "文档参考",
+      "知识补给",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/sap_doc_nasdaddy_com.ico",
+    "category": "learning",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_stagehand_dev",
+    "name": "Stagehand",
+    "url": "https://www.stagehand.dev/",
+    "status": "active",
+    "description": "浏览器自动化 SDK，适合 LLM 操作网页和自动化执行场景。",
+    "tags": [
+      "浏览器自动化",
+      "LLM 集成",
+      "开发 SDK"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_stagehand_dev.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_suno_com",
+    "name": "Suno",
+    "url": "https://suno.com/",
+    "status": "active",
+    "description": "AI 音乐创作平台，适合快速生成音乐草稿与音频灵感。",
+    "tags": [
+      "AI 音乐",
+      "音频生成",
+      "创作工具"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_suno_com.ico",
+    "category": "media",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_www_tailwindcss_cn",
+    "name": "Tailwind CSS 中文网",
+    "url": "https://www.tailwindcss.cn/",
+    "status": "active",
+    "description": "Tailwind CSS 中文资料站，适合快速查类名与原子化样式写法。",
+    "tags": [
+      "Tailwind",
+      "原子化 CSS",
+      "中文文档"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_tailwindcss_cn.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_v2_tauri_app",
+    "name": "Tauri",
+    "url": "https://v2.tauri.app/zh-cn/",
+    "status": "active",
+    "description": "Tauri 官方文档，适合桌面应用方向的技术选型与开发入门。",
+    "tags": [
+      "桌面应用",
+      "Rust + Web",
+      "框架文档"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/v2_tauri_app.svg",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_tensorflow_google_cn",
+    "name": "TensorFlow.js",
+    "url": "https://tensorflow.google.cn/js/demos?hl=zh-cn",
+    "status": "active",
+    "description": "TensorFlow.js 中文入口，适合了解浏览器端 AI 能力与示例。",
+    "tags": [
+      "浏览器 AI",
+      "机器学习",
+      "演示案例"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/tensorflow_google_cn.png",
+    "category": "learning",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_threejs_org",
+    "name": "Three.js",
+    "url": "https://threejs.org/",
+    "status": "active",
+    "description": "前端 3D 引擎，适合场景渲染、可视化体验和交互式展示。",
+    "tags": [
+      "3D 引擎",
+      "WebGL",
+      "场景渲染"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/threejs_org.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_tinywow_com",
+    "name": "TinyWow",
+    "url": "https://tinywow.com/",
+    "status": "active",
+    "description": "TinyWow，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/tinywow_com.ico",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_tweakcn_com",
+    "name": "tweakcn",
+    "url": "https://tweakcn.com/",
+    "status": "active",
+    "description": "shadcn/ui 主题编辑器，适合快速试主题和调整设计风格。",
+    "tags": [
+      "主题编辑",
+      "shadcn/ui",
+      "设计系统"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/tweakcn_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_uiverse_io",
+    "name": "Uiverse",
+    "url": "https://uiverse.io/",
+    "status": "active",
+    "description": "开源 UI 元素社区，适合找小组件、交互动效和样式灵感。",
+    "tags": [
+      "UI 元素",
+      "开源组件",
+      "界面灵感"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/uiverse_io.ico",
+    "category": "design",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_umijs_org",
+    "name": "UmiJS",
+    "url": "https://umijs.org/",
+    "status": "active",
+    "description": "企业级前端框架，适合中后台项目、路由组织与插件化工程。",
+    "tags": [
+      "企业前端",
+      "框架",
+      "插件化"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/umijs_org.svg",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_uxbot_cn",
+    "name": "Uxbot",
+    "url": "https://www.uxbot.cn/",
+    "status": "active",
+    "description": "AI Web App 生成平台，适合快速把想法变成可演示原型。",
+    "tags": [
+      "AI 应用生成",
+      "低代码",
+      "原型搭建"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_uxbot_cn.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_v0_app",
+    "name": "v0",
+    "url": "https://v0.app/",
+    "status": "active",
+    "description": "Vercel 的 AI 前端生成工具，适合搭建页面雏形与组件原型。",
+    "tags": [
+      "AI 前端生成",
+      "界面搭建",
+      "快速原型"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/v0_app.png",
+    "category": "developer",
+    "pricingModel": "subscription",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_www_valdi_ai",
+    "name": "VALDI",
+    "url": "https://www.valdi.ai/",
+    "status": "active",
+    "description": "算力与存储平台，适合需要 GPU 资源的 AI 项目准备阶段。",
+    "tags": [
+      "算力平台",
+      "GPU 资源",
+      "云服务"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_www_valdi_ai.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_vidu_cn",
+    "name": "Vidu AI",
+    "url": "https://www.vidu.cn/home/recommend",
+    "status": "active",
+    "description": "Vidu AI，适合图片、视频、音频或 3D 内容处理与创作。",
+    "tags": [
+      "媒体处理",
+      "内容创作",
+      "生成编辑",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_vidu_cn.png",
+    "category": "media",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": true
+  },
+  {
+    "id": "bookmark_visualgo_net",
+    "name": "VisuAlgo",
+    "url": "https://visualgo.net/zh",
+    "status": "active",
+    "description": "算法与数据结构可视化工具，适合学习、讲解与快速回顾。",
+    "tags": [
+      "算法可视化",
+      "学习工具",
+      "数据结构"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/visualgo_net.png",
+    "category": "learning",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_cn_vitejs_dev",
+    "name": "Vite",
+    "url": "https://cn.vitejs.dev/",
+    "status": "active",
+    "description": "Vite 中文文档，适合查前端工程、构建与开发服务器相关内容。",
+    "tags": [
+      "前端构建",
+      "工程工具",
+      "中文文档"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/cn_vitejs_dev.svg",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_vue_bits_dev",
+    "name": "Vue Bits",
+    "url": "https://vue-bits.dev/",
+    "status": "active",
+    "description": "Vue 动效 UI 组件集合，适合为界面增加细节表现。",
+    "tags": [
+      "Vue UI",
+      "动效组件",
+      "界面增强"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/vue_bits_dev.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_vue_data_ui_graphieros_com",
+    "name": "Vue Data UI",
+    "url": "https://vue-data-ui.graphieros.com/",
+    "status": "active",
+    "description": "Vue 数据可视化组件集合，适合快速搭建图表与仪表盘界面。",
+    "tags": [
+      "Vue 图表",
+      "数据可视化",
+      "组件"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/vue_data_ui_graphieros_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_vuesax_com",
+    "name": "Vuesax",
+    "url": "https://vuesax.com/docs/components/#default",
+    "status": "active",
+    "description": "Vue 组件库文档站，适合查组件用法与风格参考。",
+    "tags": [
+      "Vue UI",
+      "组件文档",
+      "界面库"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/vuesax_com.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_vuetifyjs_com",
+    "name": "Vuetify",
+    "url": "https://vuetifyjs.com/en/getting-started/installation/",
+    "status": "active",
+    "description": "Vue Material Design 组件库，适合中后台和复杂表单页面。",
+    "tags": [
+      "Vue UI",
+      "Material Design",
+      "组件库"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/vuetifyjs_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_lux_vuetify3_com",
+    "name": "Vuetify Lux",
+    "url": "https://lux.vuetify3.com/apps/board",
+    "status": "active",
+    "description": "Vuetify Lux，适合提高效率、完成轻量办公和小闭环任务。",
+    "tags": [
+      "效率工具",
+      "任务闭环",
+      "轻量办公",
+      "可直接使用"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/lux_vuetify3_com.png",
+    "category": "productivity",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_wails_io",
+    "name": "Wails",
+    "url": "https://wails.io/zh-Hans/",
+    "status": "active",
+    "description": "Wails 官方站，适合 Go + Web 桌面应用方向的框架了解。",
+    "tags": [
+      "桌面应用",
+      "Go + Web",
+      "开发框架"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/bookmark_wails_io.png",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "bookmark_www_zingchart_com",
+    "name": "ZingChart",
+    "url": "https://www.zingchart.com/",
+    "status": "active",
+    "description": "图表库，适合快速接入常见商业图表能力。",
+    "tags": [
+      "图表库",
+      "可视化",
+      "前端集成"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/www_zingchart_com.ico",
+    "category": "developer",
+    "pricingModel": "free",
+    "platform": "web",
+    "requiresAuth": false
+  },
+  {
+    "id": "tool_14343d4c472c1a",
+    "name": "Datawhale",
+    "url": "https://www.datawhale.cn/",
+    "status": "active",
+    "description": "Datawhale是一个专注于AI领域的开源组织，致力于构建一个纯粹的学习圈子，帮助学习者更好地成长。我们专注于机器学习，深度学习，编程和数学等AI领域内容的产出与学习。",
+    "tags": [
+      "AI学习"
+    ],
+    "iconUrl": "https://tfvzcuksahcofooqqezx.supabase.co/storage/v1/object/public/dorapocket-market-assets/market-favicons/imported/tool_14343d4c472c1a.ico",
+    "category": "productivity",
+    "pricingModel": "freemium",
+    "platform": "web",
+    "requiresAuth": false
+  }
+]
