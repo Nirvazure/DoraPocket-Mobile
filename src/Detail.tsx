@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, ChevronsUp } from 'lucide-react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { category, info, summary, type Viewer } from '../catalog'
 import { Cover, Mark, Save } from './ToolUI'
+import { MarketReview } from './MarketReview'
 import { usePocket } from './pocket'
 import { s, ink, muted, blue } from './theme'
 
@@ -96,11 +97,17 @@ export function Detail({
         </View>
       )}
       <View style={[s.row, { paddingVertical: 18 }]}>
-        <Pressable style={s.primary} onPress={() => open(tool)}>
+        <Pressable
+          style={s.primary}
+          onPress={async () => {
+            if (await open(tool)) viewer.onAction?.('opened', tool.id)
+          }}
+        >
           <Text style={s.white}>立即使用</Text>
           <ArrowUpRight color="white" size={18} />
         </Pressable>
-        <Save tool={tool} />
+        <MarketReview tool={tool} key={tool.id} />
+        <Save tool={tool} onSaved={() => viewer.onAction?.('saved', tool.id)} />
       </View>
     </SafeAreaView>
   )

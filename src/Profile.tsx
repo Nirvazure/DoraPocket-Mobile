@@ -1,5 +1,6 @@
 import { Pressable, Text, View, ScrollView, Switch } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { RecommendationSettings } from './RecommendationSettings'
 import { AccountCard } from './AccountCard'
 import { ArrowLeft, Check } from 'lucide-react-native'
 import { usePocket } from './pocket'
@@ -17,6 +18,7 @@ export function Profile({ close }: { close: () => void }) {
       </View>
       <ScrollView contentContainerStyle={{ gap: 16 }}>
         <AccountCard key={owner ?? 'guest'} />
+        <RecommendationSettings key={owner ?? 'guest'} />
         <View style={[s.glass, { padding: 20, gap: 16 }]}>
           <Text style={s.name}>默认输入方式</Text>
           {['语音输入', '文字输入'].map((name, i) => (

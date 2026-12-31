@@ -10,7 +10,7 @@ async function request(suffix: string, signal: AbortSignal) {
   const cancel = () => ctrl.abort()
   if (signal.aborted) cancel()
   signal.addEventListener('abort', cancel)
-  const timer = setTimeout(cancel, suffix ? 12000 : 30000)
+  const timer = setTimeout(cancel, suffix === '?placement=all' ? 30000 : 12000)
   try {
     const response = await fetch(base + suffix, { credentials: 'omit', signal: ctrl.signal })
     if (!response.ok) throw new Error('目录服务暂时不可用 (' + response.status + ')')
@@ -31,8 +31,8 @@ async function request(suffix: string, signal: AbortSignal) {
   }
 }
 export async function fetchTools(query: string, signal: AbortSignal) {
-  if (!query) return nonEmptyCatalog(await request('', signal))
-  return parseCatalog(await request('?q=' + encodeURIComponent(query), signal))
+  if (!query) return nonEmptyCatalog(await request('?placement=all', signal))
+  return parseCatalog(await request('?placement=all&q=' + encodeURIComponent(query), signal))
 }
 export async function fetchRandom(signal: AbortSignal) {
   return z.object({ tool: toolSchema }).parse(await request('/random', signal)).tool

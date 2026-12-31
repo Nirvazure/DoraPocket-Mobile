@@ -1,13 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppState, Keyboard, Platform } from 'react-native'
-import { blank, nextTurn, type Reply, type Turn } from './dialogue'
-import { ask, resolveTools } from './assistantApi'
+import {
+  blank,
+  nextTurn,
+  createTurnActions,
+  RecommendationError,
+  type Reply,
+  type Turn,
+} from './dialogue'
+import { turnPreferences } from './RecommendationSettings'
+import { ask, resolveTools, postRecommendation } from './assistantApi'
 import { listen, type Recognition } from './recognition'
 import { speak } from './speak'
 import { usePocket } from './pocket'
 import type { Tool } from '../catalog'
 
 type Answer = {
+  actions: ReturnType<typeof createTurnActions>
+  preferences: ReturnType<typeof turnPreferences>
   turn: Turn
   reply: Reply
   tools: Tool[]
@@ -24,6 +34,7 @@ export function useAssistant(active: boolean) {
   const [speaking, setSpeaking] = useState(false)
   const [notice, setNotice] = useState('')
   const current = useRef<AbortController | null>(null)
+  const keepSession = useRef(false)
   const recognition = useRef<Recognition | null>(null)
   const playback = useRef<(() => void) | null>(null)
   function stopSpeech() {
@@ -63,11 +74,18 @@ export function useAssistant(active: boolean) {
     if (!active) reset()
   }, [active])
   useEffect(() => {
+    function pause() {
+      if (!keepSession.current) interrupt()
+      else {
+        cancelRecording()
+        stopSpeech()
+      }
+    }
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'background') interrupt()
+      if (state === 'background') pause()
     })
     const hidden = () => {
-      if (document.hidden) interrupt()
+      if (document.hidden) pause()
     }
     if (Platform.OS === 'web') document.addEventListener('visibilitychange', hidden)
     return () => {
@@ -78,37 +96,107 @@ export function useAssistant(active: boolean) {
       playback.current?.()
     }
   }, [])
-  async function run(turn: Turn, voice: boolean) {
+  async function run(
+    turn: Turn,
+    voice: boolean,
+    preferences = turnPreferences(usePocket.getState().owner),
+  ) {
+    const { owner } = usePocket.getState()
+    keepSession.current = false
     interrupt()
     Keyboard.dismiss()
     setNotice('')
     const request = new AbortController()
     current.current = request
     const timer = setTimeout(() => request.abort(), 85000)
-    const initial: Answer = { turn, voice, pending: true, reply: blank, tools: [] }
+    const actions = createTurnActions((input) => {
+      if (!owner || usePocket.getState().owner !== owner) return
+      void postRecommendation('session-action', input).catch(() => {
+        setAnswer((a) =>
+          a?.actions === actions ? { ...a, reply: { ...a.reply, sessionFailed: true } } : a,
+        )
+      })
+    })
+    const initial: Answer = {
+      turn,
+      voice,
+      preferences,
+      actions,
+      pending: true,
+      reply: blank,
+      tools: [],
+    }
     setAnswer(initial)
+    let ids: string[] = []
+    let enrichment: Promise<void> | undefined
+    let completed = false
+    const active = () => current.current === request && usePocket.getState().owner === owner
     try {
-      const reply = await ask(turn, request.signal, (part) => {
-        if (request === current.current && !part.done) setAnswer({ ...initial, reply: part })
+      await ask(turn, owner, preferences, request.signal, (part) => {
+        if (!active()) return
+        if (part.sessionId) actions.resolve(part.sessionId)
+        const changed = ids.length !== part.ids.length || ids.some((id, i) => part.ids[i] !== id)
+        setAnswer((a) =>
+          a?.actions === actions
+            ? { ...a, reply: part, pending: !part.done, tools: changed ? [] : a.tools }
+            : a,
+        )
+        if (changed) {
+          ids = part.ids
+          const requested = ids
+          const preview = (tools: Tool[]) => {
+            if (!active() || requested !== ids || request.signal.aborted) return
+            setAnswer((a) => (a?.actions === actions ? { ...a, tools } : a))
+          }
+          enrichment = ids.length
+            ? resolveTools(ids, request.signal, preview).then(preview)
+            : undefined
+        }
+        if (part.ids.length || part.externalFirst || part.done) keepSession.current = true
+        if (part.done && !completed) {
+          completed = true
+          setHistory((prev) => [
+            ...prev.slice(-49),
+            {
+              prompt: turn.skipClarify ? '跳过，直接推荐' : turn.message,
+              reply: part.question || part.text,
+            },
+          ])
+          if (
+            voice &&
+            usePocket.getState().pocket.autoSpeak &&
+            AppState.currentState === 'active' &&
+            (Platform.OS !== 'web' || !document.hidden)
+          )
+            play(part.text)
+        }
       })
-      const tools = reply.ids.length ? await resolveTools(reply.ids, request.signal) : []
-      if (current.current !== request) return
-      setHistory((prev) => [
-        ...prev.slice(-49),
-        {
-          prompt: turn.skipClarify ? '跳过，直接推荐' : turn.message,
-          reply: reply.question || reply.text,
-        },
-      ])
-      setAnswer({ ...initial, reply, tools, pending: false })
-      if (voice && usePocket.getState().pocket.autoSpeak) play(reply.text)
-    } catch {
-      if (current.current !== request) return
-      setAnswer({
-        ...initial,
-        pending: false,
-        error: request.signal.aborted ? '等待超时，请重试' : '暂时无法完成推荐，请检查网络后重试',
-      })
+      await enrichment
+      if (active() && ids.length)
+        setAnswer((a) =>
+          a?.actions === actions && !a.tools.length && !a.reply.externalFirst
+            ? { ...a, error: '首选工具暂时无法加载，请重试' }
+            : a,
+        )
+    } catch (error) {
+      if (!active()) return
+      setAnswer((a) =>
+        a?.actions === actions
+          ? {
+              ...a,
+              pending: false,
+              ...(completed
+                ? { reply: { ...a.reply, sessionFailed: true } }
+                : {
+                    error: request.signal.aborted
+                      ? '等待超时，请重试'
+                      : error instanceof RecommendationError
+                        ? error.message
+                        : '暂时无法完成推荐，请检查网络后重试',
+                  }),
+            }
+          : a,
+      )
     } finally {
       clearTimeout(timer)
       if (current.current === request) current.current = null
@@ -123,7 +211,7 @@ export function useAssistant(active: boolean) {
     const prior = answer?.reply.question
       ? { turn: answer.turn, question: answer.reply.question }
       : undefined
-    void run(nextTurn(text, prior, skip), voice)
+    void run(nextTurn(text, prior, skip), voice, prior ? answer?.preferences : undefined)
   }
   function start() {
     if (recognition.current || current.current) return
@@ -170,7 +258,7 @@ export function useAssistant(active: boolean) {
       if (answer) play(answer.reply.text)
     },
     retry: () => {
-      if (answer) void run(answer.turn, answer.voice)
+      if (answer) void run(answer.turn, answer.voice, answer.preferences)
     },
     status: record
       ? record.finishing

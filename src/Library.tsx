@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import { DoorOpen, Search, X } from 'lucide-react-native'
-import { category, info, summary, type Viewer } from '../catalog'
+import { COLLECTION_CATEGORIES, category, info, summary, type Viewer } from '../catalog'
 import { usePocket } from './pocket'
 import { type Catalog, useSearch } from './queries'
 import { s, blue, muted } from './theme'
@@ -32,6 +32,7 @@ export function Library({
 }) {
   const { saved, recent } = usePocket((state) => state.pocket)
   const owner = usePocket((st) => st.owner)
+  const legacy = usePocket((st) => st.legacy)
   const syncing = usePocket((st) => st.syncing)
   const issue = usePocket((st) => st.issue)
   const damaged = usePocket((state) => state.damaged)
@@ -57,7 +58,9 @@ export function Library({
     filter === '全部' || filter === '最近使用' ? found : found.filter((t) => category(t) === filter)
   const loading = !pocket && catalog.isPending && !catalog.data
   const empty = pocket && !saved.length
-  const categories = [...new Set((pocket ? saved : source).map(category))]
+  const categories = Object.values(COLLECTION_CATEGORIES).filter(
+    (name) => !pocket || name === filter || saved.some((tool) => category(tool) === name),
+  )
   const view = (index: number) => show({ title: pocket ? '我的口袋' : '大家的抽屉', list, index })
   return (
     <View style={{ flex: 1, paddingHorizontal: 18 }}>
@@ -116,6 +119,11 @@ export function Library({
         <Pressable onPress={() => void usePocket.getState().refresh()}>
           <Text style={s.note}>{issue} · 重试</Text>
         </Pressable>
+      )}
+      {pocket && legacy && (
+        <Text style={[s.note, { paddingBottom: 8 }]}>
+          当前仅同步公开收藏，私人收藏和移除请在 Web 端管理
+        </Text>
       )}
       {damaged && pocket && <Text style={s.note}>收藏文件暂时无法读取，已保留原文件</Text>}
       <FlatList

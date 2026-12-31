@@ -43,7 +43,7 @@ export function Mark({ tool, size = 48 }: { tool: Tool; size?: number }) {
     </View>
   )
 }
-export function Save({ tool }: { tool: Tool }) {
+export function Save({ tool, onSaved }: { tool: Tool; onSaved?: () => void }) {
   const selected = usePocket((st) => st.pocket.saved.some((t) => t.id === tool.id))
   const toggle = usePocket((st) => st.toggle)
   return (
@@ -51,7 +51,9 @@ export function Save({ tool }: { tool: Tool }) {
       accessibilityRole="button"
       style={s.circle}
       accessibilityLabel={selected ? '移出口袋' : '收进口袋'}
-      onPress={() => toggle(tool)}
+      onPress={() => {
+        if (toggle(tool)) onSaved?.()
+      }}
     >
       <Bookmark size={21} color={blue} fill={selected ? blue : 'transparent'} />
     </Pressable>

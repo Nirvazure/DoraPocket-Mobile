@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { QueryClient, useQuery } from '@tanstack/react-query'
-import { initialCatalog, search, type Tool } from '../catalog'
+import { initialCatalog, canSearchRemote, mergeSearch, type Tool } from '../catalog'
 import { fetchTools } from './api'
 import { read, write } from './platform'
 import { usePocket } from './pocket'
@@ -39,28 +39,26 @@ export function useCatalog() {
 export type Catalog = ReturnType<typeof useCatalog>
 export function useSearch(query: string, list: Tool[], remote: boolean) {
   const text = query.trim()
+  const online = remote && canSearchRemote(text)
   const [term, setTerm] = useState('')
   useEffect(() => {
-    if (!remote || text.length < 2) {
+    if (!online) {
       setTerm('')
       return
     }
     const timer = setTimeout(() => setTerm(text), 300)
     return () => clearTimeout(timer)
-  }, [remote, text])
-  const enabled = remote && text.length >= 2 && term === text
+  }, [online, text])
+  const enabled = online && term === text
   const result = useQuery({
     queryKey: ['search', term],
     enabled,
     retry: false,
     queryFn: ({ signal }) => fetchTools(term, signal),
   })
-  const local = search(list, text)
-  const merged = new Map(local.map((t) => [t.id, t]))
-  if (enabled) for (const t of result.data ?? []) merged.set(t.id, t)
   return {
-    list: [...merged.values()],
-    pending: remote && text.length >= 2 && (!enabled || result.isFetching),
+    list: mergeSearch(list, text, enabled ? (result.data ?? []) : []),
+    pending: online && (!enabled || result.isFetching),
     failed: enabled && result.isError,
     retry: result.refetch,
   }

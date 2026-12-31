@@ -44,7 +44,33 @@ export function callbackCode(
     return null
   return params.get('code') || null
 }
-export type Change = { id: string; save: boolean }
+export type Change = { id: string; save: boolean; itemId?: string; updatedAt?: number }
+export function snapshotOperations(changes: Change[]) {
+  return {
+    version: 2,
+    add: changes.filter((c) => c.save).map((c) => c.id),
+    remove: changes.flatMap(({ id, save, itemId, updatedAt }) =>
+      !save && itemId && updatedAt !== undefined ? [{ id, itemId, updatedAt }] : [],
+    ),
+  }
+}
+// Legacy servers cannot compare a collection version. Never downgrade a removal.
+export class UnsupportedSnapshot extends Error {}
+export async function exchangeSnapshot(
+  changes: Change[],
+  send: (payload: unknown) => Promise<unknown>,
+) {
+  const payload = snapshotOperations(changes)
+  try {
+    return { legacy: false, data: await send(payload) }
+  } catch (error) {
+    if (!(error instanceof UnsupportedSnapshot)) throw error
+    return { legacy: true, data: await send({ add: payload.add, remove: [] }) }
+  }
+}
+export function pendingChanges(changes: Change[], batch: Change[], legacy: boolean) {
+  return changes.filter((c) => !batch.includes(c) || (legacy && !c.save))
+}
 export function enqueue(queue: Change[], id: string, save: boolean) {
   return [...queue.filter((item) => item.id !== id), { id, save }]
 }

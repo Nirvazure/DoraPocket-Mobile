@@ -6,6 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { Archive, Bell, Wallet, MessagesSquare } from 'lucide-react-native'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { shuffled, type Viewer } from './catalog'
+import { taskLayout } from './src/keyboardLayout'
 import { useKeyboardInset } from './src/useKeyboardInset'
 import { DoraWordmark } from './src/DoraWordmark'
 import { Stage } from './Stage'
@@ -18,6 +19,7 @@ import { Composer } from './src/Composer'
 import { useAssistant } from './src/useAssistant'
 import { Results } from './src/Results'
 import { Detail } from './src/Detail'
+import { AccountLibrary } from './src/AccountLibrary'
 import { Library } from './src/Library'
 import { Conversation } from './src/Conversation'
 import { Profile } from './src/Profile'
@@ -44,13 +46,16 @@ function Shell() {
   const home = tab === 'Dora' && !profile && !viewer
   useAccountSync(tab === '口袋' && !viewer && !profile)
   const account = usePocket((st) => st.owner)
-  const assistant = useAssistant(home)
+  const legacy = usePocket((st) => st.legacy)
+  const assistant = useAssistant(home || !!viewer?.onAction)
   useEffect(() => {
     assistant.clearHistory()
     setViewer(undefined)
     setHistoryOpen(false)
   }, [account])
   const result = assistant.answer
+  const [room, setRoom] = useState({ width: 0, height: 0 })
+  const layout = taskLayout(room.width, room.height, !!result)
   const [busy, setBusy] = useState(false)
   const previous = useRef('')
   const pending = useRef<AbortController | null>(null)
@@ -66,7 +71,8 @@ function Shell() {
   function show(v: Viewer) {
     cancelDoor()
     Keyboard.dismiss()
-    assistant.reset()
+    if (v.onAction) assistant.stopSpeech()
+    else assistant.reset()
     setViewer(v)
   }
   async function door() {
@@ -105,7 +111,7 @@ function Shell() {
         assistant.cancelRecording()
         return true
       }
-      if (result) {
+      if (result && !viewer) {
         assistant.reset()
         return true
       }
@@ -198,23 +204,37 @@ function Shell() {
           <SafeAreaView edges={['top', 'left', 'right']} style={s.flex}>
             {header}
             <View style={[s.flex, !home && s.hidden]}>
-              <Stage
-                visible={home && !historyOpen}
-                status={assistant.status}
-                compact={!!result || keyboard.open}
-                listening={!!assistant.record}
-                talking={assistant.speaking}
-                thinking={!!result?.pending}
-              />
-              {result && (
-                <Results
-                  assistant={assistant}
-                  show={show}
-                  door={door}
-                  busy={busy}
-                  catalog={catalog}
-                />
-              )}
+              <View
+                style={[s.flex, { minHeight: 0 }]}
+                onLayout={(e) => {
+                  const { width, height } = e.nativeEvent.layout
+                  if (height > 0 && width > 0)
+                    setRoom((prev) =>
+                      prev.width === width && prev.height === height ? prev : { width, height },
+                    )
+                }}
+              >
+                <View style={result ? { height: layout.stageHeight, overflow: 'hidden' } : s.flex}>
+                  <Stage
+                    figureLimit={layout.figureLimit}
+                    visible={home && !historyOpen && layout.stageHeight > 0}
+                    status={assistant.status}
+                    compact={!!result || keyboard.open}
+                    listening={!!assistant.record}
+                    talking={assistant.speaking}
+                    thinking={!!result?.pending}
+                  />
+                </View>
+                {result && (
+                  <Results
+                    assistant={assistant}
+                    show={show}
+                    door={door}
+                    busy={busy}
+                    catalog={catalog}
+                  />
+                )}
+              </View>
               <Composer
                 key={(account ?? 'guest') + String(voice)}
                 voice={voice}
@@ -223,12 +243,16 @@ function Shell() {
             </View>
             {(['口袋', '抽屉'] as const).map((t) => (
               <View key={t} style={[s.flex, tab !== t && s.hidden]}>
-                <Library
-                  key={account ?? 'guest'}
-                  pocket={t === '口袋'}
-                  visible={tab === t && !profile && !viewer}
-                  {...{ catalog, show, door, busy }}
-                />
+                {account && !legacy && t === '口袋' ? (
+                  <AccountLibrary key={account} show={show} />
+                ) : (
+                  <Library
+                    key={account ?? 'guest'}
+                    pocket={t === '口袋'}
+                    visible={tab === t && !profile && !viewer}
+                    {...{ catalog, show, door, busy }}
+                  />
+                )}
               </View>
             ))}
           </SafeAreaView>

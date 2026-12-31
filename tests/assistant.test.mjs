@@ -1,6 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readDialogue, nextTurn, cleanText } from '../src/dialogue.ts'
+import {
+  readDialogue,
+  nextTurn,
+  cleanText,
+  createTurnActions,
+  orderTools,
+} from '../src/dialogue.ts'
 import { command, speechFrame, levelOf, pcmConverter } from '../src/speechProtocol.ts'
 const read = (frames, cb = () => {}, signal = new AbortController().signal) => {
   const bytes = new TextEncoder().encode(frames.map((f) => JSON.stringify(f)).join('\r\n'))
@@ -98,4 +104,81 @@ test('44.1 kHz 分块重采样准确、单声道与静音检测', () => {
   assert.equal(levelOf(new Int16Array(48)), 0)
   assert.equal(levelOf(new Int16Array([12000])), 1)
   assert.deepEqual([...convert(new Int16Array([5, 10, 2, 13]).buffer, 16000, 2)], [5, 2])
+})
+
+test('meta 立即给出首选且 done 后仍接收会话，保留首次推荐操作', async () => {
+  const sent = []
+  const actions = createTurnActions((v) => sent.push(v))
+  const result = await read(
+    [
+      {
+        type: 'meta',
+        selected_tool: { toolId: 'b' },
+        ui_payload: { candidates: [{ toolId: 'a' }, { toolId: 'b' }] },
+      },
+      { type: 'done', text: '先用 b' },
+      { type: 'recommendation_session', recommendationSessionId: 'session' },
+    ],
+    (reply) => {
+      if (!reply.done) {
+        assert.equal(reply.ids[0], 'b')
+        actions.record('opened', 'a')
+        actions.record('opened', 'b')
+      }
+      if (reply.sessionId) actions.resolve(reply.sessionId)
+    },
+  )
+  actions.record('saved', 'b')
+  assert.equal(result.sessionId, 'session')
+  assert.deepEqual(sent, [
+    { action: 'opened', toolId: 'b', recommendationSessionId: 'session' },
+    { action: 'saved', toolId: 'b', recommendationSessionId: 'session' },
+  ])
+  assert.deepEqual(orderTools(['b', 'a'], new Map([['a', { id: 'a', platform: 'mobile' }]])), [])
+})
+test('混合推荐保留库外首选，不把库内备选标为首选', async () => {
+  const result = await read([
+    {
+      type: 'done',
+      text: '库外首选',
+      selected_tool: null,
+      ui_payload: {
+        candidates: [
+          { candidateType: 'external_suggestion', title: '库外', url: 'https://example.org' },
+          { candidateType: 'tool', toolId: 'a' },
+        ],
+      },
+    },
+  ])
+  assert.equal(result.externalFirst, true)
+  assert.equal(result.external[0].title, '库外')
+  assert.deepEqual(result.ids, ['a'])
+})
+test('推荐阶段失败展示对应提示，记录保存失败保留回复', async () => {
+  await assert.rejects(
+    read([{ type: 'progress', stage: 'ranking' }, { type: 'error' }]),
+    /适配评估/,
+  )
+  const result = await read([{ type: 'done', text: '回答' }, { type: 'error' }])
+  assert.equal(result.text, '回答')
+  assert.equal(result.sessionFailed, true)
+})
+
+test('首选不满足条件时不自动替换，外部建议不接受自定义协议', async () => {
+  const result = await read([
+    {
+      type: 'done',
+      text: '本次建议',
+      selected_tool: { toolId: 'a' },
+      ui_payload: {
+        candidates: [
+          { toolId: 'a', matchAssessment: { requiredConstraintsSatisfied: false } },
+          { toolId: 'b' },
+          { candidateType: 'external_suggestion', title: '外部', url: 'custom://demo' },
+        ],
+      },
+    },
+  ])
+  assert.deepEqual(result.ids, [])
+  assert.equal(result.external[0].url, undefined)
 })

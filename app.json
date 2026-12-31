@@ -12,7 +12,12 @@
     "android": {
       "predictiveBackGestureEnabled": false,
       "package": "cn.nirvazure.dorapocket",
-      "versionCode": 4
+      "versionCode": 4,
+      "icon": "./assets/launcher.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/launcher-adaptive.png",
+        "backgroundColor": "#0074FF"
+      }
     },
     "web": {
       "favicon": "./assets/pocket.png"

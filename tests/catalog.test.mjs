@@ -2,6 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   parseCatalog,
+  category,
+  standardTools,
+  canSearchRemote,
+  mergeSearch,
   initialCatalog,
   nonEmptyCatalog,
   info,
@@ -110,4 +114,66 @@ test('优先使用已更新目录，空的全量响应不能覆盖上次成功�
   assert.throws(() => nonEmptyCatalog([]))
   assert.deepEqual(parseCatalog([]), [])
   assert.match(info({ ...list[0], requiresAuth: true }), /需登录该工具/)
+})
+
+test('分类与图标兼容 Web，创意灵感只有专用条目排除在推荐外', () => {
+  const data = parseCatalog([
+    {
+      ...rows[0],
+      resourceType: 'library',
+      url: 'https://github.com/org/repo',
+      iconUrl: '/site-icons/nextjs.org.png',
+    },
+    {
+      ...rows[1],
+      resourceType: 'inspiration',
+      placement: 'standard',
+      iconUrl: '//fake.test/xx.png',
+    },
+    { ...rows[2], resourceType: 'mcp', placement: 'inspiration_only' },
+    { ...rows[1], id: 'd', resourceType: 'mcp', iconUrl: '/site-icons/../login' },
+  ])
+  assert.deepEqual(data.map(category), ['开源项目', '创意灵感', '创意灵感', 'AI 能力'])
+  assert.equal(data[0].iconUrl, 'https://dorapocket.nirvazure.cn/site-icons/nextjs.org.png')
+  assert.equal(data[1].iconUrl, null)
+  assert.equal(data[3].iconUrl, null)
+  assert.deepEqual(
+    standardTools(data).map((t) => t.id),
+    ['a', 'b', 'd'],
+  )
+  assert.equal(shuffled([data[2]], undefined, data[2]).length, 0)
+})
+test('抽屉保留远端排名，单汉字可在线搜索，精确分类优先于标签', () => {
+  const data = parseCatalog([
+    { ...rows[0], resourceType: 'documentation', tags: ['开源项目'] },
+    { ...rows[1], resourceType: 'github' },
+  ])
+  assert.equal(canSearchRemote('图'), true)
+  assert.equal(canSearchRemote('a'), false)
+  assert.deepEqual(mergeSearch(data, '开源项目', data), [data[1]])
+  assert.deepEqual(mergeSearch(data, 'PDF', [data[1]]), [data[1], data[0]])
+})
+test('旧缓存离线沿用最新内置分类，并保留只存在于旧缓存的条目', () => {
+  const data = initialCatalog(
+    () => JSON.stringify(rows),
+    [{ ...rows[0], resourceType: 'software', placement: 'standard' }],
+  )
+  assert.equal(category(data[0]), '软件应用')
+  assert.equal(data.length, 3)
+})
+
+test('旧目录升级时补上仅灵感条目，完整新版缓存保持优先', () => {
+  const updated = [
+    { ...rows[0], resourceType: 'software', placement: 'standard' },
+    { ...rows[1], resourceType: 'inspiration', placement: 'inspiration_only' },
+  ]
+  assert.deepEqual(
+    initialCatalog(() => JSON.stringify([rows[0]]), updated),
+    parseCatalog(updated),
+  )
+  const recent = [updated[0]]
+  assert.deepEqual(
+    initialCatalog(() => JSON.stringify(recent), updated),
+    parseCatalog(recent),
+  )
 })

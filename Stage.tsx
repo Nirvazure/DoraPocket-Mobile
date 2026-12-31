@@ -56,6 +56,7 @@ class StageBoundary extends Component<{ children: ReactNode; onError: () => void
 }
 
 export function Stage({
+  figureLimit,
   visible,
   status,
   compact,
@@ -63,6 +64,7 @@ export function Stage({
   talking,
   thinking,
 }: {
+  figureLimit: number
   status: string
   compact: boolean
   listening: boolean
@@ -141,14 +143,26 @@ export function Stage({
     }
   }, [attempt, data])
 
+  const [stageHeight, setStageHeight] = useState(0)
+  const size = Math.min(stageHeight, figureLimit)
   const ready = Boolean(data) && !failed
   return (
     <View style={styles.screen}>
-      <View style={styles.stage} {...gesture.panHandlers} collapsable={false}>
-        {ready && <View pointerEvents="none" style={styles.shadow} />}
-        {data && !failed && active && visible && (
+      <View
+        style={styles.stage}
+        onLayout={(event) => setStageHeight(event.nativeEvent.layout.height)}
+        {...gesture.panHandlers}
+        collapsable={false}
+      >
+        {ready && size > 0 && (
+          <View
+            pointerEvents="none"
+            style={[styles.shadow, { width: size * 0.58, top: (stageHeight + size * 0.72) / 2 }]}
+          />
+        )}
+        {data && !failed && active && visible && size > 0 && (
           <StageBoundary key={attempt} onError={() => setFailed(true)}>
-            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            <View pointerEvents="none" style={{ width: size, height: size, position: 'absolute' }}>
               <Canvas
                 frameloop="demand"
                 camera={{ position: [0, 0, 4.35], fov: 42 }}
@@ -198,7 +212,7 @@ export function Stage({
           )}
           <View style={styles.statusRow}>
             <View style={[styles.dot, listening && { backgroundColor: '#16a37e' }]} />
-            <Text accessibilityLiveRegion="polite" style={styles.hint}>
+            <Text numberOfLines={1} accessibilityLiveRegion="polite" style={styles.hint}>
               {status}
             </Text>
           </View>
@@ -213,8 +227,6 @@ const styles = StyleSheet.create({
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   shadow: {
     position: 'absolute',
-    top: '86%',
-    width: '58%',
     height: 12,
     borderRadius: 100,
     backgroundColor: '#50688014',

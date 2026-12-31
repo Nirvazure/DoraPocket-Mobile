@@ -1,6 +1,27 @@
 import { z } from 'zod'
 
+export const COLLECTION_CATEGORIES = {
+  software: '软件应用',
+  website: '在线工具',
+  news: '资讯阅读',
+  official: '官方网站',
+  documentation: '学习文档',
+  marketplace: '资源素材',
+  github: '开源项目',
+  skill: 'AI 能力',
+  inspiration: '创意灵感',
+  other: '其他',
+} as const
+export type CollectionCategory = keyof typeof COLLECTION_CATEGORIES
+
 const categories: Record<string, string> = {
+  ai: 'AI 助手',
+  development: '开发编程',
+  research: '搜索研究',
+  image: '图像处理',
+  office: '文档办公',
+  system: '系统网络',
+  lifestyle: '生活娱乐',
   ai_assistant: 'AI 助手',
   search: '搜索',
   developer: '开发',
@@ -45,19 +66,51 @@ export const toolSchema = z.object({
   status: z.literal('active'),
   description: z.string().trim().catch(''),
   tags: z.array(z.string()).catch([]),
-  iconUrl: webUrl
-    .refine((u) => u.startsWith('https://'))
-    .nullable()
-    .catch(null),
+  iconUrl: z.preprocess(
+    (v) =>
+      typeof v === 'string' && /^\/site-icons\/[a-z\d_.-]+\.png$/i.test(v)
+        ? 'https://dorapocket.nirvazure.cn' + v
+        : v,
+    webUrl
+      .refine((u) => u.startsWith('https://'))
+      .nullable()
+      .catch(null),
+  ),
+  placement: z.enum(['standard', 'inspiration_only']).optional().catch(undefined),
+  resourceType: z.string().optional().catch(undefined),
+  ratingSummary: z
+    .object({ upvotes: z.number(), downvotes: z.number() })
+    .optional()
+    .catch(undefined),
   category: z.string().catch('other'),
   pricingModel: z.string().catch('unknown'),
   platform: z.string().catch('unknown'),
   requiresAuth: z.boolean().nullable().catch(null),
 })
 export type Tool = z.infer<typeof toolSchema>
-export type Viewer = { title: string; list: Tool[]; index: number }
+export type Viewer = {
+  title: string
+  list: Tool[]
+  index: number
+  onAction?: (action: 'opened' | 'saved', toolId: string) => void
+}
+export function collectionCategory(t: {
+  resourceType?: string
+  placement?: string
+  url?: string
+}): CollectionCategory {
+  if (t.placement === 'inspiration_only') return 'inspiration'
+  const key = t.resourceType
+  if (key === 'mcp') return 'skill'
+  if (key === 'library')
+    return /^https?:\/\/(www\.)?github\.com(?:\/|$)/i.test(t.url ?? '') ? 'github' : 'documentation'
+  return key && Object.hasOwn(COLLECTION_CATEGORIES, key) ? (key as CollectionCategory) : 'other'
+}
 export function category(t: Tool) {
-  return label(categories, t.category, '其他')
+  return COLLECTION_CATEGORIES[collectionCategory(t)]
+}
+export function standardTools(tools: Tool[]) {
+  return tools.filter((t) => t.placement !== 'inspiration_only')
 }
 export function info(t: Tool) {
   return [
@@ -92,7 +145,15 @@ export function nonEmptyCatalog(input: unknown) {
 export function initialCatalog(read: () => string | null, bundled: unknown) {
   try {
     const cached = read()
-    if (cached) return nonEmptyCatalog(JSON.parse(cached))
+    if (cached) {
+      const tools = nonEmptyCatalog(JSON.parse(cached))
+      if (tools.some((t) => t.resourceType)) return tools
+      const updated = nonEmptyCatalog(bundled)
+      if (!updated.some((t) => t.resourceType)) return tools
+      // Legacy snapshots excluded inspiration-only items. Keep any offline-only rows too.
+      const latest = new Map(updated.map((t) => [t.id, t]))
+      return [...updated, ...tools.filter((t) => !latest.has(t.id))]
+    }
   } catch {
     // A broken cache can be replaced on the next successful refresh.
   }
@@ -105,6 +166,7 @@ export function search(list: Tool[], query: string) {
     .trim()
     .replace(/^(请|帮我|我想|找一个|找个|一下)+/gu, '')
   if (!text) return list
+  if (isCategory(text)) return list.filter((t) => category(t).toLowerCase() === text)
   const words = text.split(/[\s,，。]+/).filter(Boolean)
   const parts = words.flatMap((w) => w.match(/[a-z0-9.+#-]+|[\u4e00-\u9fff]+/gi) ?? [w])
   const terms = parts.flatMap((w) =>
@@ -115,7 +177,16 @@ export function search(list: Tool[], query: string) {
   return list
     .map((t) => {
       const name = t.name.toLowerCase()
-      const corpus = [name, category(t), t.description, ...t.tags].join(' ').toLowerCase()
+      const corpus = [
+        name,
+        category(t),
+        label(categories, t.category, ''),
+        t.resourceType,
+        t.description,
+        ...t.tags,
+      ]
+        .join(' ')
+        .toLowerCase()
       const score =
         name === text
           ? 1000
@@ -131,13 +202,27 @@ export function search(list: Tool[], query: string) {
     .map((x) => x.t)
 }
 
+function isCategory(text: string) {
+  return Object.values(COLLECTION_CATEGORIES).some((label) => label.toLowerCase() === text)
+}
+export function canSearchRemote(query: string) {
+  const term = query.trim()
+  return !isCategory(term.toLowerCase()) && (term.length >= 2 || /[\u3400-\u9fff]/u.test(term))
+}
+export function mergeSearch(list: Tool[], query: string, ranked: Tool[]) {
+  const local = search(list, query)
+  if (!ranked.length || isCategory(query.trim().toLowerCase())) return local
+  const hits = new Map(ranked.map((t) => [t.id, t]))
+  for (const tool of local) if (!hits.has(tool.id)) hits.set(tool.id, tool)
+  return [...hits.values()]
+}
 export function shuffled(list: Tool[], previous?: string, first?: Tool) {
-  const copy = list.slice()
+  const copy = standardTools(list)
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[copy[i], copy[j]] = [copy[j], copy[i]]
   }
-  if (first) copy.unshift(first)
+  if (first && first.placement !== 'inspiration_only') copy.unshift(first)
   const seen = new Set<string>()
   const unique = copy.filter((t) => {
     const key = t.url.replace(/\/$/, '')

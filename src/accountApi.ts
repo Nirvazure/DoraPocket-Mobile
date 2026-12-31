@@ -1,3 +1,5 @@
+import { fetch as expoFetch } from 'expo/fetch'
+import { librarySchema } from './libraryModel'
 import { Platform } from 'react-native'
 import { AuthRequest } from 'expo-auth-session'
 import { randomUUID } from 'expo-crypto'
@@ -8,7 +10,8 @@ import {
   callbackCode,
   grant,
   identity,
-  operations,
+  exchangeSnapshot,
+  UnsupportedSnapshot,
   preview,
   redirect,
   type Change,
@@ -22,6 +25,7 @@ const sessionKey = 'dorapocket.session.v1',
 const stored = z.object({ subject: z.string().uuid(), refresh: z.string().min(1) })
 const snapshot = z.object({
   profile: identity,
+  library: librarySchema,
   tools: z.array(toolSchema),
   unavailable: z.array(z.string()),
 })
@@ -47,6 +51,12 @@ async function post(route: 'auth' | 'pocket', body: unknown, access?: string) {
     })
     if (response.status === 401) throw new Expired()
     if (response.status === 404 || response.status === 405) throw new NotPublished()
+    if (
+      route === 'pocket' &&
+      response.status === 400 &&
+      (await response.json().catch(() => null))?.error === 'Invalid changes'
+    )
+      throw new UnsupportedSnapshot()
     if (!response.ok) throw Error('暂时无法连接账号服务')
     return await response.json()
   } finally {
@@ -115,7 +125,55 @@ export async function restoreSession() {
   if (url?.startsWith(web ? preview + '#state=' : redirect + '?')) return exchange(url)
   return null
 }
+let refreshInFlight: { owner: string; promise: Promise<string> } | undefined
 async function token(owner: string, force = false) {
+  if (refreshInFlight?.owner === owner) return refreshInFlight.promise
+  const promise = loadToken(owner, force)
+  refreshInFlight = { owner, promise }
+  try {
+    return await promise
+  } finally {
+    if (refreshInFlight?.promise === promise) refreshInFlight = undefined
+  }
+}
+export async function mobileRequest(path: string, init: RequestInit = {}): Promise<Response> {
+  const owner = session?.subject
+  if (!owner) throw new Expired()
+  if (!path.startsWith('/api/') || path.includes('\\')) throw Error('无效接口')
+  const send = async (access: string) => {
+    if (session?.subject !== owner) throw new Cancelled()
+    const headers = new Headers(init.headers)
+    headers.set('Authorization', 'Bearer ' + access)
+    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+    const url = (web ? '' : 'https://dorapocket.nirvazure.cn') + path
+    const options = { ...init, headers, credentials: 'omit' as const, redirect: 'error' as const }
+    const response = await (path === '/api/chat' && !web
+      ? expoFetch(url, options)
+      : fetch(url, options))
+    if (session?.subject !== owner) throw new Cancelled()
+    return response
+  }
+  const jwt = await token(owner)
+  const response = await send(jwt)
+  return response.status === 401 ? send(await token(owner, session?.access === jwt)) : response
+}
+export async function libraryCommand(command: Record<string, unknown>) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 30000)
+  try {
+    const response = await mobileRequest('/api/me/library', {
+      method: 'POST',
+      body: JSON.stringify(command),
+      signal: ctrl.signal,
+    })
+    const data = await response.json().catch(() => null)
+    if (!response.ok || !data?.ok) throw Error(data?.message || '操作未确认，请同步后重试')
+    return data as { warning?: string; visibilityChanged?: boolean }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+async function loadToken(owner: string, force = false) {
   const current = session
   if (!current || current.subject !== owner) throw new Expired()
   if (!force && current.until > Date.now() + 60000) return current.access
@@ -125,18 +183,19 @@ async function token(owner: string, force = false) {
   return session!.access
 }
 export async function syncRemote(owner: string, changes: Change[]) {
-  const payload = operations(changes)
-  const jwt = await token(owner)
-  let result
-  try {
-    result = await post('pocket', payload, jwt)
-  } catch (e) {
-    if (!(e instanceof Expired)) throw e
-    result = await post('pocket', payload, await token(owner, true))
-  }
-  const verified = snapshot.parse(result)
+  let jwt = await token(owner)
+  const { legacy, data } = await exchangeSnapshot(changes, async (payload) => {
+    try {
+      return await post('pocket', payload, jwt)
+    } catch (e) {
+      if (!(e instanceof Expired)) throw e
+      jwt = await token(owner, session?.access === jwt)
+      return post('pocket', payload, jwt)
+    }
+  })
+  const verified = (legacy ? snapshot.partial({ library: true }) : snapshot).parse(data)
   if (verified.profile.subject !== owner) throw new Expired()
-  return verified
+  return { ...verified, legacy: !verified.library }
 }
 export async function logout(revoke = true) {
   let access = ''
